@@ -10,6 +10,11 @@ In a Colab cell:
 %cd Openclaw_Agent
 !python -m pip install -U pip
 !python -m pip install -r requirements.txt
+
+# quick automated smoke test
+!python demo_test.py
+
+# interactive runner
 !python run.py
 ```
 
