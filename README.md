@@ -28,4 +28,16 @@ python run.py
 - `agent.py`: core Agent loop
 - `tools.py`: example tools (pure python)
 - `run.py`: simple CLI-ish runner for manual tests
+- `demo_test.py`: automated smoke test
+- `game_guess.py`: tiny terminal game (guess the number)
 - `tests/`: minimal tests (pytest)
+
+## Tiny Game
+Run locally:
+```bash
+python game_guess.py
+```
+Run in Colab:
+```bash
+!python game_guess.py
+```
