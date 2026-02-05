@@ -1,0 +1,26 @@
+# Openclaw_Agent
+
+Minimal scaffold to build and test an “agent” in Google Colab or locally.
+
+## Quickstart (Colab)
+In a Colab cell:
+
+```bash
+!git clone https://github.com/ParadimeX/Openclaw_Agent.git
+%cd Openclaw_Agent
+!python -m pip install -U pip
+!python -m pip install -r requirements.txt
+!python run.py
+```
+
+## Local
+```bash
+python -m pip install -r requirements.txt
+python run.py
+```
+
+## Structure
+- `agent.py`: core Agent loop
+- `tools.py`: example tools (pure python)
+- `run.py`: simple CLI-ish runner for manual tests
+- `tests/`: minimal tests (pytest)
