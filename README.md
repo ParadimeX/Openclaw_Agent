@@ -54,3 +54,11 @@ If widgets are missing:
 ```bash
 !pip -q install ipywidgets
 ```
+
+### 3) Snake (지렁이) (visual grid, Colab/Jupyter widgets)
+In a Colab/Jupyter *cell*:
+```python
+from game_snake_widget import launch
+launch(rows=15, cols=15, speed_ms=180)
+```
+(Controls are on-screen buttons.)
