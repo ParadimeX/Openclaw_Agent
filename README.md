@@ -32,7 +32,9 @@ python run.py
 - `game_guess.py`: tiny terminal game (guess the number)
 - `tests/`: minimal tests (pytest)
 
-## Tiny Game
+## Tiny Games
+
+### 1) Guess the Number (terminal)
 Run locally:
 ```bash
 python game_guess.py
@@ -40,4 +42,15 @@ python game_guess.py
 Run in Colab:
 ```bash
 !python game_guess.py
+```
+
+### 2) Tic-Tac-Toe (visual, Colab/Jupyter widgets)
+In a Colab/Jupyter *cell*:
+```python
+from game_tictactoe_widget import launch
+launch()
+```
+If widgets are missing:
+```bash
+!pip -q install ipywidgets
 ```
