@@ -59,6 +59,8 @@ If widgets are missing:
 In a Colab/Jupyter *cell*:
 ```python
 from game_snake_widget import launch
-launch(rows=15, cols=15, speed_ms=180)
+launch(rows=15, cols=15, speed_ms=180, keyboard=True)
 ```
-(Controls are on-screen buttons.)
+Controls:
+- Keyboard (in Colab when available): Arrow keys or WASD
+- On-screen buttons always work

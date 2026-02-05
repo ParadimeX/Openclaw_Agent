@@ -11,7 +11,8 @@ Controls:
 
 Notes:
 - Designed to be dependency-light: only ipywidgets + IPython.
-- Keyboard input in Colab is unreliable; buttons are used instead.
+- Keyboard control is implemented with a small Colab JS hook when available.
+  If it doesn’t work in your environment, use the on-screen buttons.
 """
 
 from __future__ import annotations
@@ -53,7 +54,7 @@ def _add(p: Pos, d: Pos, rows: int, cols: int) -> Pos:
     return (r, c)
 
 
-def launch(rows: int = 15, cols: int = 15, speed_ms: int = 180) -> None:
+def launch(rows: int = 15, cols: int = 15, speed_ms: int = 180, keyboard: bool = True) -> None:
     try:
         import ipywidgets as W
         from IPython.display import display
@@ -218,6 +219,58 @@ def launch(rows: int = 15, cols: int = 15, speed_ms: int = 180) -> None:
             W.HBox([btn_start, btn_pause, btn_reset]),
         ]
     )
+
+    # Optional keyboard hook (Colab)
+    if keyboard:
+        try:
+            from google.colab import output  # type: ignore
+            from IPython.display import Javascript, display as ipy_display
+
+            cb_name = f"snake_key_{id(state)}"
+
+            def _on_key(key: str):
+                k = (key or "").lower()
+                if k in {"arrowup", "w"}:
+                    set_dir((-1, 0))
+                elif k in {"arrowdown", "s"}:
+                    set_dir((1, 0))
+                elif k in {"arrowleft", "a"}:
+                    set_dir((0, -1))
+                elif k in {"arrowright", "d"}:
+                    set_dir((0, 1))
+
+            output.register_callback(cb_name, _on_key)
+
+            # Attach key listener once per cell output
+            js = f"""
+            (function() {{
+              const cb = "{cb_name}";
+              // avoid duplicate listeners
+              if (window.__snakeKeyListenerInstalled && window.__snakeKeyListenerInstalled[cb]) return;
+              window.__snakeKeyListenerInstalled = window.__snakeKeyListenerInstalled || {{}};
+              window.__snakeKeyListenerInstalled[cb] = true;
+
+              // Make sure the output area can be focused
+              // Best-effort: focus body on click
+              document.addEventListener('click', () => {{ try {{ document.body.focus(); }} catch(e) {{}} }}, true);
+
+              document.addEventListener('keydown', (e) => {{
+                const key = e.key;
+                const code = e.code;
+                // Send Arrow keys and WASD
+                const k = (key || code || "");
+                if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d","W","A","S","D"].includes(k)) {{
+                  e.preventDefault();
+                  google.colab.kernel.invokeFunction(cb, [k], {{}});
+                }}
+              }}, true);
+            }})();
+            """
+            ipy_display(Javascript(js))
+            status.value += " · <i>Keyboard: arrows or WASD</i>"
+        except Exception:
+            # Not in Colab (or no JS bridge). Ignore.
+            pass
 
     ui = W.VBox([title, status, W.HBox([grid, controls])])
     display(ui)
